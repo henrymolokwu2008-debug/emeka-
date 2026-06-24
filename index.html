@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Emeka Foods - Authentic Nigerian Restaurant & Lounge. Experience premium, luxury West African fine dining, featuring signature Jollof Rice, Suya, and Egusi Soup.">
+    <title>Emeka Foods | Premium Nigerian Restaurant & Lounge</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Header / Navigation -->
+    <header>
+        <div class="container">
+            <nav class="navbar" role="navigation" aria-label="Main Navigation">
+                <a href="#home" class="logo" aria-label="Emeka Foods Home">
+                    <svg class="logo-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <circle cx="60" cy="60" r="56" fill="var(--color-primary)" stroke="var(--color-secondary)" stroke-width="2.5"/>
+                        <circle cx="60" cy="60" r="50" fill="none" stroke="var(--color-secondary)" stroke-width="0.7" stroke-dasharray="4 3"/>
+                        <circle cx="60" cy="7"   r="2.5" fill="var(--color-secondary)"/>
+                        <circle cx="113" cy="60" r="2.5" fill="var(--color-secondary)"/>
+                        <circle cx="60" cy="113" r="2.5" fill="var(--color-secondary)"/>
+                        <circle cx="7"  cy="60"  r="2.5" fill="var(--color-secondary)"/>
+                        <ellipse cx="60" cy="78" rx="28" ry="10" fill="var(--color-secondary)" opacity="0.9"/>
+                        <path d="M32,72 Q60,95 88,72" fill="var(--color-secondary)" opacity="0.85"/>
+                        <ellipse cx="60" cy="72" rx="28" ry="8" fill="#F3CD4F"/>
+                        <ellipse cx="60" cy="68" rx="20" ry="7" fill="var(--color-accent)" opacity="0.9"/>
+                        <ellipse cx="60" cy="66" rx="14" ry="5" fill="#E07050"/>
+                        <path d="M50,58 Q48,50 52,42 Q56,34 54,26" fill="none" stroke="var(--color-secondary)" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+                        <path d="M60,55 Q58,47 62,39 Q66,31 64,23" fill="none" stroke="var(--color-secondary)" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+                        <path d="M70,58 Q68,50 72,42 Q76,34 74,26" fill="none" stroke="var(--color-secondary)" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+                        <circle cx="52" cy="67" r="2"   fill="#fff" opacity="0.5"/>
+                        <circle cx="66" cy="65" r="1.5" fill="#fff" opacity="0.4"/>
+                    </svg>
+                    <div class="logo-wordmark">
+                        <span class="logo-text">EMEKA FOODS</span>
+                        <span class="logo-tagline">&amp; Lounge</span>
+                    </div>
+                </a>
+
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home"        class="nav-link active">Home</a></li>
+                    <li><a href="#about"       class="nav-link">Our Story</a></li>
+                    <li><a href="#menu"        class="nav-link">Menu</a></li>
+                    <li><a href="#reviews"     class="nav-link">Reviews</a></li>
+                    <li><a href="#reservation" class="nav-link">Book Table</a></li>
+                    <li><a href="#" class="nav-link" onclick="event.preventDefault(); window.__emekaOpenHistory && window.__emekaOpenHistory()">My Orders</a></li>
+                </ul>
+
+                <div class="nav-actions">
+                    <!-- Cart Button -->
+                    <button class="cart-icon-btn" id="cartBtn" aria-label="View Shopping Cart">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-badge" id="cartBadge">0</span>
+                    </button>
+
+                    <!-- User Account -->
+                    <div class="user-account-wrap">
+                        <button class="user-account-btn" id="userAccountBtn" aria-label="My Account">
+                            <i class="fas fa-user-circle"></i>
+                            <span class="user-account-name" id="userAccountName"></span>
+                        </button>
+                        <div class="user-dropdown" id="userDropdown">
+                            <div class="dropdown-header" id="dropdownUserMeta">
+                                <i class="fas fa-user-circle"></i>
+                                <span id="dropdownUserName">Guest</span>
+                            </div>
+                            <button class="user-dropdown-item" id="btnOrderHistory">
+                                <i class="fas fa-history"></i> Order History
+                            </button>
+                            <button class="user-dropdown-item danger" id="btnLogout">
+                                <i class="fas fa-sign-out-alt"></i> Sign Out
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Login CTA (hidden when logged in) -->
+                    <button class="btn-book" id="navLoginBtn" onclick="window.__emekaOpenAuth && window.__emekaOpenAuth('login')">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+
+                    <a href="#reservation" class="btn-book btn-book--reserve">Reserve Table</a>
+
+                    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="container">
+                <div class="hero-content">
+                    <span class="hero-subtitle">Welcome to Emeka Foods</span>
+                    <h1>Authentic <span>Nigerian Cuisine</span> with a Luxury Touch</h1>
+                    <p class="hero-description">Immerse yourself in the rich culinary heritage of West Africa. We craft authentic, bold flavors using organic, traditional ingredients served in a sophisticated ambient lounge.</p>
+                    <div class="hero-actions">
+                        <a href="#menu" class="btn-primary"><i class="fas fa-utensils"></i> Explore Menu</a>
+                        <a href="#reservation" class="btn-secondary">Book a Table</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Our Story Section -->
+        <section class="about" id="about">
+            <div class="container">
+                <div class="about-grid">
+                    <div class="about-img-container reveal">
+                        <div class="about-img-wrapper">
+                            <img src="assets/ambiance.png" alt="Emeka Foods Fine Dining Lounge">
+                            <div class="about-badge">
+                                <div class="about-badge-num">15+</div>
+                                <div class="about-badge-text">Years of Culinary Excellence</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="about-text reveal">
+                        <span class="section-tag">Our Heritage</span>
+                        <h2 class="section-title">The Culinary Soul of Nigeria, Reimagined</h2>
+                        <p>At Emeka Foods, our passion lies in bringing the vibrant, warm spirit of West African kitchens to the global stage. Our journey started in Lagos, where the air is rich with the aroma of smoking firewood, fresh chili peppers, and sizzling spices.</p>
+                        <p>We blend centuries-old recipes with contemporary culinary artistry. Every dish is cooked slowly, allowing complex, deep notes to develop. From our stone-ground peppers to our hand-made pounded yam, we honor the roots of our ancestors while presenting a high-end gastronomic dining experience.</p>
+                        <div class="about-features">
+                            <div class="about-feature">
+                                <div class="about-feature-icon"><i class="fas fa-leaf"></i></div>
+                                <div>
+                                    <h3 class="about-feature-title">Organic Sourcing</h3>
+                                    <p class="about-feature-desc">All our native herbs and spices are imported directly from sustainable family farms in Nigeria.</p>
+                                </div>
+                            </div>
+                            <div class="about-feature">
+                                <div class="about-feature-icon"><i class="fas fa-fire-alt"></i></div>
+                                <div>
+                                    <h3 class="about-feature-title">Authentic Methods</h3>
+                                    <p class="about-feature-desc">We use slow-cooking clay pots and charcoal fires to get that distinct, signature smoky flavor.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Menu Section -->
+        <section class="menu" id="menu">
+            <div class="container">
+                <div class="menu-header reveal">
+                    <span class="section-tag">Our Menu</span>
+                    <h2 class="section-title">Signature Dishes</h2>
+                    <p style="color: var(--color-text-muted);">Curated by our Master Chef, highlighting regional favorites from Hausa, Igbo, and Yoruba culinary traditions.</p>
+                </div>
+
+                <ul class="menu-filters reveal">
+                    <li><button class="filter-btn active" data-filter="all">All Dishes</button></li>
+                    <li><button class="filter-btn" data-filter="appetizers">Appetizers</button></li>
+                    <li><button class="filter-btn" data-filter="mains">Mains</button></li>
+                    <li><button class="filter-btn" data-filter="desserts">Desserts</button></li>
+                    <li><button class="filter-btn" data-filter="drinks">Drinks</button></li>
+                </ul>
+
+                <div class="menu-grid" id="menuGrid"></div>
+            </div>
+        </section>
+
+        <!-- Reviews Section -->
+        <section class="reviews" id="reviews">
+            <div class="container">
+                <div class="reviews-header reveal">
+                    <span class="section-tag" style="color: var(--color-secondary);">Diner Reviews</span>
+                    <h2 class="section-title">What Our Guests Say</h2>
+                </div>
+                <div class="reviews-slider reveal">
+                    <div class="reviews-container">
+                        <div class="reviews-track" id="reviewsTrack"></div>
+                    </div>
+                    <div class="reviews-nav" id="reviewsNav"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reservation Section -->
+        <section class="reservation" id="reservation">
+            <div class="container">
+                <div class="reservation-grid">
+                    <div class="reservation-info reveal">
+                        <span class="section-tag" style="color: var(--color-secondary);">Reservations</span>
+                        <h2 class="section-title">Join Us For An Unforgettable Evening</h2>
+                        <p>We advise making reservations in advance to guarantee your table. For groups larger than 8, corporate events, or private dining rentals, please contact our events team directly.</p>
+                        <div class="reservation-details">
+                            <div class="res-detail-item">
+                                <div class="res-detail-icon"><i class="fas fa-map-marker-alt"></i></div>
+                                <div>
+                                    <h3 class="res-detail-title">Our Location</h3>
+                                    <p class="res-detail-text">74 Victoria Island Way, Suite A, Lagos, Nigeria</p>
+                                </div>
+                            </div>
+                            <div class="res-detail-item">
+                                <div class="res-detail-icon"><i class="fas fa-phone-alt"></i></div>
+                                <div>
+                                    <h3 class="res-detail-title">Contact &amp; Direct Bookings</h3>
+                                    <p class="res-detail-text">Phone: +234 80 1234 5678<br>Email: bookings@emekafoods.com</p>
+                                </div>
+                            </div>
+                            <div class="res-detail-item">
+                                <div class="res-detail-icon"><i class="far fa-clock"></i></div>
+                                <div>
+                                    <h3 class="res-detail-title">Lounge Hours</h3>
+                                    <p class="res-detail-text">Mon - Thu: 12:00 PM - 11:00 PM<br>Fri - Sun: 12:00 PM - 1:00 AM</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="reservation-form-container reveal">
+                        <form id="reservationForm" class="reservation-form">
+                            <div class="form-group-full">
+                                <label for="resName">Full Name</label>
+                                <input type="text" id="resName" placeholder="e.g. Chinelo Obi" required>
+                            </div>
+                            <div>
+                                <label for="resEmail">Email Address</label>
+                                <input type="email" id="resEmail" placeholder="e.g. name@domain.com" required>
+                            </div>
+                            <div>
+                                <label for="resGuests">Guests</label>
+                                <select id="resGuests" required>
+                                    <option value="" disabled selected>Number of diners</option>
+                                    <option value="1">1 Guest</option>
+                                    <option value="2">2 Guests</option>
+                                    <option value="3">3 Guests</option>
+                                    <option value="4">4 Guests</option>
+                                    <option value="5">5 Guests</option>
+                                    <option value="6">6 Guests</option>
+                                    <option value="7">7 Guests</option>
+                                    <option value="8">8+ Guests (Contact Lounge)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="resDate">Preferred Date</label>
+                                <input type="date" id="resDate" required>
+                            </div>
+                            <div>
+                                <label for="resTime">Preferred Time</label>
+                                <input type="time" id="resTime" required>
+                            </div>
+                            <div class="form-group-full">
+                                <label for="resSpecial">Special Occasion / Dietary Notes</label>
+                                <textarea id="resSpecial" placeholder="e.g. Birthday dinner, severe peanut allergy..."></textarea>
+                            </div>
+                            <button type="submit" class="btn-form-submit">Request Dinner Table</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ══════════════════════════════════════════════════════════════════════ -->
+    <!--  FLOATING CART SIDEBAR                                               -->
+    <!-- ══════════════════════════════════════════════════════════════════════ -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-sidebar" id="cartSidebar" role="dialog" aria-labelledby="cartTitle">
+        <div class="cart-header">
+            <h3 id="cartTitle"><i class="fas fa-shopping-bag" style="margin-right:10px"></i>Your Order</h3>
+            <button class="btn-close-cart" id="closeCart" aria-label="Close cart"><i class="fas fa-times"></i></button>
+        </div>
+
+        <!-- Order Type Selector -->
+        <div class="order-type-selector">
+            <span class="ot-label">Order Type</span>
+            <div class="order-pills">
+                <button class="order-pill active" data-type="dine-in">
+                    <i class="fas fa-utensils"></i> Dine-In
+                </button>
+                <button class="order-pill" data-type="takeaway">
+                    <i class="fas fa-shopping-bag"></i> Takeaway
+                </button>
+                <button class="order-pill" data-type="delivery">
+                    <i class="fas fa-motorcycle"></i> Delivery
+                </button>
+            </div>
+        </div>
+
+        <div class="cart-items-container" id="cartItemsContainer"></div>
+
+        <div class="cart-footer">
+            <div class="cart-total-row">
+                <span>Subtotal</span>
+                <span id="cartTotal">₦0</span>
+            </div>
+            <button class="btn-checkout" id="btnCheckout">
+                <span>Proceed to Checkout</span>
+                <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════════════════ -->
+    <!--  SUCCESS MODAL                                                        -->
+    <!-- ══════════════════════════════════════════════════════════════════════ -->
+    <div class="modal" id="successModal" role="dialog" aria-modal="true">
+        <div class="modal-backdrop"></div>
+        <div class="modal-container">
+            <div class="modal-icon"><i class="fas fa-check"></i></div>
+            <h3 id="modalTitle">Done!</h3>
+            <p id="modalMessage">Your request has been submitted.</p>
+            <button class="btn-modal-close" id="btnModalClose">Great, Thanks!</button>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════════════════ -->
+    <!--  AUTH MODAL (Login / Register)                                        -->
+    <!-- ══════════════════════════════════════════════════════════════════════ -->
+    <div class="auth-modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+        <div class="auth-backdrop" id="authBackdrop"></div>
+        <div class="auth-container">
+            <button class="btn-close-auth" id="closeAuth" aria-label="Close"><i class="fas fa-times"></i></button>
+
+            <!-- Logo in modal -->
+            <div class="auth-brand">
+                <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" width="52" height="52" aria-hidden="true">
+                    <circle cx="60" cy="60" r="56" fill="var(--color-primary)" stroke="var(--color-secondary)" stroke-width="2.5"/>
+                    <ellipse cx="60" cy="78" rx="28" ry="10" fill="var(--color-secondary)" opacity="0.9"/>
+                    <path d="M32,72 Q60,95 88,72" fill="var(--color-secondary)" opacity="0.85"/>
+                    <ellipse cx="60" cy="72" rx="28" ry="8" fill="#F3CD4F"/>
+                    <ellipse cx="60" cy="68" rx="20" ry="7" fill="var(--color-accent)" opacity="0.9"/>
+                    <path d="M50,58 Q48,50 52,42 Q56,34 54,26" fill="none" stroke="var(--color-secondary)" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+                    <path d="M60,55 Q58,47 62,39 Q66,31 64,23" fill="none" stroke="var(--color-secondary)" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+                    <path d="M70,58 Q68,50 72,42 Q76,34 74,26" fill="none" stroke="var(--color-secondary)" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+                </svg>
+                <div>
+                    <span class="auth-brand-name">EMEKA FOODS</span>
+                    <span class="auth-brand-tag">&amp; Lounge</span>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="auth-tabs">
+                <button class="auth-tab active" id="tabLogin">Sign In</button>
+                <button class="auth-tab"        id="tabRegister">Register</button>
+            </div>
+
+            <!-- Login Form -->
+            <div class="auth-form-wrap" id="loginFormWrap">
+                <h3 id="authModalTitle">Welcome Back</h3>
+                <p class="auth-sub">Sign in to access your orders &amp; reservations</p>
+                <div class="auth-field">
+                    <label for="loginEmail"><i class="fas fa-envelope"></i></label>
+                    <input type="email" id="loginEmail" placeholder="Email address" autocomplete="email">
+                </div>
+                <div class="auth-field">
+                    <label for="loginPassword"><i class="fas fa-lock"></i></label>
+                    <input type="password" id="loginPassword" placeholder="Password" autocomplete="current-password">
+                </div>
+                <p class="auth-error" id="loginError"></p>
+                <button class="btn-auth-submit" id="btnLogin">
+                    <span>Sign In</span><i class="fas fa-arrow-right"></i>
+                </button>
+                <p class="auth-switch">Don't have an account? <button class="auth-link-btn" id="switchToRegister">Register here</button></p>
+            </div>
+
+            <!-- Register Form -->
+            <div class="auth-form-wrap hidden" id="registerFormWrap">
+                <h3>Create Account</h3>
+                <p class="auth-sub">Join us for exclusive offers &amp; faster checkout</p>
+                <div class="auth-field">
+                    <label for="regName"><i class="fas fa-user"></i></label>
+                    <input type="text" id="regName" placeholder="Full name" autocomplete="name">
+                </div>
+                <div class="auth-field">
+                    <label for="regEmail"><i class="fas fa-envelope"></i></label>
+                    <input type="email" id="regEmail" placeholder="Email address" autocomplete="email">
+                </div>
+                <div class="auth-field">
+                    <label for="regPhone"><i class="fas fa-phone"></i></label>
+                    <input type="tel" id="regPhone" placeholder="Phone number (optional)">
+                </div>
+                <div class="auth-field">
+                    <label for="regPassword"><i class="fas fa-lock"></i></label>
+                    <input type="password" id="regPassword" placeholder="Password (min 6 chars)" autocomplete="new-password">
+                </div>
+                <p class="auth-error" id="registerError"></p>
+                <button class="btn-auth-submit" id="btnRegister">
+                    <span>Create Account</span><i class="fas fa-arrow-right"></i>
+                </button>
+                <p class="auth-switch">Already have an account? <button class="auth-link-btn" id="switchToLogin">Sign in here</button></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════════════════ -->
+    <!--  CHECKOUT MODAL (Multi-Step)                                          -->
+    <!-- ══════════════════════════════════════════════════════════════════════ -->
+    <div class="checkout-modal" id="checkoutModal" role="dialog" aria-modal="true">
+        <div class="checkout-backdrop" id="checkoutBackdrop"></div>
+        <div class="checkout-container">
+            <button class="btn-close-checkout" id="closeCheckout" aria-label="Close checkout"><i class="fas fa-times"></i></button>
+
+            <!-- Progress Bar -->
+            <div class="co-progress">
+                <div class="co-prog-step active" data-n="1">
+                    <span class="co-step-num">1</span>
+                    <span class="co-step-label">Order Type</span>
+                </div>
+                <div class="co-prog-line"></div>
+                <div class="co-prog-step" data-n="2">
+                    <span class="co-step-num">2</span>
+                    <span class="co-step-label">Payment</span>
+                </div>
+                <div class="co-prog-line"></div>
+                <div class="co-prog-step" data-n="3">
+                    <span class="co-step-num">3</span>
+                    <span class="co-step-label">Confirmed</span>
+                </div>
+            </div>
+
+            <!-- Step 1: Order Type -->
+            <div class="co-step" id="coStep1">
+                <h3 class="co-step-title">How would you like your order?</h3>
+                <div class="ot-options">
+                    <button class="ot-btn active" data-type="dine-in">
+                        <i class="fas fa-utensils"></i>
+                        <span>Dine-In</span>
+                        <small>Enjoy at our lounge</small>
+                    </button>
+                    <button class="ot-btn" data-type="takeaway">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span>Takeaway</span>
+                        <small>Pick up your order</small>
+                    </button>
+                    <button class="ot-btn" data-type="delivery">
+                        <i class="fas fa-motorcycle"></i>
+                        <span>Delivery</span>
+                        <small>We deliver to you</small>
+                    </button>
+                </div>
+                <div class="delivery-addr-wrap" id="deliveryAddrWrap" style="display:none">
+                    <label for="deliveryAddr">Delivery Address</label>
+                    <input type="text" id="deliveryAddr" placeholder="Enter your full delivery address…">
+                </div>
+                <div class="co-actions">
+                    <button class="btn-co-next" id="btnStep1Next">
+                        Continue to Payment <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 2: Payment -->
+            <div class="co-step hidden" id="coStep2">
+                <h3 class="co-step-title">Choose Payment Method</h3>
+                <div class="pay-tabs">
+                    <button class="pay-tab active" data-method="card">
+                        <i class="fas fa-credit-card"></i> Card Payment
+                    </button>
+                    <button class="pay-tab" data-method="bank-transfer">
+                        <i class="fas fa-university"></i> Bank Transfer
+                    </button>
+                </div>
+
+                <!-- Card Payment -->
+                <div id="cardPayWrap">
+                    <!-- Animated card preview -->
+                    <div class="card-preview">
+                        <div class="card-chip"><div class="chip-line"></div><div class="chip-line"></div></div>
+                        <div class="card-num-preview" id="prevCardNum">•••• •••• •••• ••••</div>
+                        <div class="card-bottom-row">
+                            <span class="card-name-preview" id="prevCardName">FULL NAME</span>
+                            <span class="card-expiry-preview" id="prevCardExpiry">MM/YY</span>
+                        </div>
+                        <div class="card-brand">
+                            <i class="fab fa-cc-visa"></i>
+                        </div>
+                    </div>
+                    <div class="card-fields">
+                        <div class="co-field">
+                            <label for="cardNumber">Card Number</label>
+                            <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" inputmode="numeric">
+                        </div>
+                        <div class="co-field">
+                            <label for="cardName">Cardholder Name</label>
+                            <input type="text" id="cardName" placeholder="Name as on card">
+                        </div>
+                        <div class="co-row">
+                            <div class="co-field">
+                                <label for="cardExpiry">Expiry</label>
+                                <input type="text" id="cardExpiry" placeholder="MM/YY" maxlength="5" inputmode="numeric">
+                            </div>
+                            <div class="co-field">
+                                <label for="cardCVV">CVV</label>
+                                <input type="password" id="cardCVV" placeholder="•••" maxlength="3" inputmode="numeric">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bank Transfer -->
+                <div id="bankPayWrap" class="hidden">
+                    <div class="bank-card">
+                        <div class="bank-card-top">
+                            <i class="fas fa-university bank-icon"></i>
+                            <div>
+                                <span class="bank-name">GTBank</span>
+                                <span class="bank-sub">Guaranty Trust Bank</span>
+                            </div>
+                        </div>
+                        <div class="bank-rows">
+                            <div class="bank-row">
+                                <span class="bank-label">Account Name</span>
+                                <span class="bank-value">Emeka Foods &amp; Lounge Ltd</span>
+                            </div>
+                            <div class="bank-row">
+                                <span class="bank-label">Account Number</span>
+                                <span class="bank-value acct-num">
+                                    0123456789
+                                    <button class="copy-btn" id="copyAcctBtn" aria-label="Copy account number">
+                                        <i class="far fa-copy"></i>
+                                    </button>
+                                </span>
+                            </div>
+                            <div class="bank-row">
+                                <span class="bank-label">Amount to Pay</span>
+                                <span class="bank-value bank-total" id="bankTotalAmt">₦0</span>
+                            </div>
+                            <div class="bank-row">
+                                <span class="bank-label">Reference</span>
+                                <span class="bank-value">Your phone number</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="bank-note">
+                        <i class="fas fa-info-circle"></i>
+                        After completing your transfer, click <strong>Place Order</strong>. We'll confirm your payment within 5–10 minutes and send an SMS.
+                    </p>
+                </div>
+
+                <div class="co-actions co-actions--spaced">
+                    <button class="btn-co-back" id="btnStep2Back"><i class="fas fa-arrow-left"></i> Back</button>
+                    <button class="btn-co-next" id="btnStep2Next"><i class="fas fa-lock"></i> Place Order</button>
+                </div>
+            </div>
+
+            <!-- Step 3: Confirmation -->
+            <div class="co-step hidden" id="coStep3">
+                <div class="co-success">
+                    <div class="co-success-icon"><i class="fas fa-check"></i></div>
+                    <h3>Order Confirmed! 🎉</h3>
+                    <p class="co-success-sub">Thank you for choosing Emeka Foods &amp; Lounge</p>
+                    <div class="co-summary">
+                        <div class="co-sum-row"><span>Order ID</span>     <strong id="coOrderId">#—</strong></div>
+                        <div class="co-sum-row"><span>Order Type</span>   <strong id="coOrderType">—</strong></div>
+                        <div class="co-sum-row"><span>Payment</span>      <strong id="coPayMethod">—</strong></div>
+                        <div class="co-sum-row"><span>Total</span>        <strong id="coTotal">—</strong></div>
+                        <div class="co-sum-row"><span>Status</span>       <strong id="coStatus">—</strong></div>
+                    </div>
+                    <div class="co-success-actions">
+                        <button class="btn-view-history" id="btnViewHistory">
+                            <i class="fas fa-history"></i> View Order History
+                        </button>
+                        <button class="btn-co-close" id="btnCheckoutClose">Continue Browsing</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════════════════ -->
+    <!--  ORDER HISTORY MODAL                                                  -->
+    <!-- ══════════════════════════════════════════════════════════════════════ -->
+    <div class="history-modal" id="historyModal" role="dialog" aria-modal="true">
+        <div class="history-backdrop" id="historyBackdrop"></div>
+        <div class="history-container">
+            <div class="history-header">
+                <h3><i class="fas fa-history"></i> Order History</h3>
+                <button class="btn-close-history" id="closeHistory" aria-label="Close"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="history-body" id="historyBody"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <a href="#home" class="logo" aria-label="Emeka Foods Home">
+                        <svg class="logo-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <circle cx="60" cy="60" r="56" fill="var(--color-primary)" stroke="var(--color-secondary)" stroke-width="2.5"/>
+                            <circle cx="60" cy="60" r="50" fill="none" stroke="var(--color-secondary)" stroke-width="0.7" stroke-dasharray="4 3"/>
+                            <circle cx="60" cy="7"   r="2.5" fill="var(--color-secondary)"/>
+                            <circle cx="113" cy="60" r="2.5" fill="var(--color-secondary)"/>
+                            <circle cx="60" cy="113" r="2.5" fill="var(--color-secondary)"/>
+                            <circle cx="7"  cy="60"  r="2.5" fill="var(--color-secondary)"/>
+                            <ellipse cx="60" cy="78" rx="28" ry="10" fill="var(--color-secondary)" opacity="0.9"/>
+                            <path d="M32,72 Q60,95 88,72" fill="var(--color-secondary)" opacity="0.85"/>
+                            <ellipse cx="60" cy="72" rx="28" ry="8" fill="#F3CD4F"/>
+                            <ellipse cx="60" cy="68" rx="20" ry="7" fill="var(--color-accent)" opacity="0.9"/>
+                            <ellipse cx="60" cy="66" rx="14" ry="5" fill="#E07050"/>
+                            <path d="M50,58 Q48,50 52,42 Q56,34 54,26" fill="none" stroke="var(--color-secondary)" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+                            <path d="M60,55 Q58,47 62,39 Q66,31 64,23" fill="none" stroke="var(--color-secondary)" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+                            <path d="M70,58 Q68,50 72,42 Q76,34 74,26" fill="none" stroke="var(--color-secondary)" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+                        </svg>
+                        <div class="logo-wordmark">
+                            <span class="logo-text">EMEKA FOODS</span>
+                            <span class="logo-tagline">&amp; Lounge</span>
+                        </div>
+                    </a>
+                    <p>Elevating West African gastronomy in a luxurious environment. Emeka Foods balances deep cultural roots with state of the art modern techniques to bring you unmatched culinary joy.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link" aria-label="TripAdvisor"><i class="fab fa-tripadvisor"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">Our Story</a></li>
+                        <li><a href="#menu">Our Menu</a></li>
+                        <li><a href="#reviews">Testimonials</a></li>
+                        <li><a href="#reservation">Book Table</a></li>
+                        <li><a href="#" onclick="event.preventDefault(); window.__emekaOpenHistory && window.__emekaOpenHistory()">My Orders</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Lounge Hours</h4>
+                    <ul class="footer-hours-list">
+                        <li><span>Monday</span>    <span>12:00 PM - 11:00 PM</span></li>
+                        <li><span>Tuesday</span>   <span>12:00 PM - 11:00 PM</span></li>
+                        <li><span>Wednesday</span> <span>12:00 PM - 11:00 PM</span></li>
+                        <li><span>Thursday</span>  <span>12:00 PM - 11:00 PM</span></li>
+                        <li><span>Friday</span>    <span>12:00 PM - 01:00 AM</span></li>
+                        <li><span>Saturday</span>  <span>12:00 PM - 01:00 AM</span></li>
+                        <li><span>Sunday</span>    <span>12:00 PM - 01:00 AM</span></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column footer-newsletter">
+                    <h4>Newsletter</h4>
+                    <p>Subscribe to receive news about our guest-chef series, secret recipes, and special events.</p>
+                    <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed successfully!'); this.reset();">
+                        <input type="email" placeholder="Your email address" required aria-label="Email for newsletter">
+                        <button type="submit" class="btn-newsletter" aria-label="Subscribe"><i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Emeka Foods &amp; Lounge. All rights reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
